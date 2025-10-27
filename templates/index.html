@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceLock - Face Enrollment</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>FaceLock</h1>
+            </div>
+            <nav>
+                <a href="/" class="active">Enroll</a>
+                <a href="/unlock">Unlock</a>
+            </nav>
+        </header>
+
+        <main class="enrollment-page">
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-user-plus"></i>
+                    <h2>Face Enrollment</h2>
+                    <p>Register your face to unlock the system</p>
+                </div>
+
+                <div class="card-body">
+                    <!-- User Information Form -->
+                    <div class="form-section" id="userInfoSection">
+                        <div class="form-group">
+                            <label for="userId">
+                                <i class="fas fa-id-card"></i> User ID
+                            </label>
+                            <input type="text" id="userId" placeholder="Enter unique user ID" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="userName">
+                                <i class="fas fa-user"></i> Full Name
+                            </label>
+                            <input type="text" id="userName" placeholder="Enter your full name" required>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="startEnrollment()">
+                            <i class="fas fa-camera"></i> Start Face Capture
+                        </button>
+                    </div>
+
+                    <!-- Camera Section -->
+                    <div class="camera-section hidden" id="cameraSection">
+                        <div class="video-container">
+                            <video id="video" autoplay playsinline></video>
+                            <canvas id="canvas" class="hidden"></canvas>
+                            <div class="face-overlay" id="faceOverlay"></div>
+                        </div>
+
+                        <div class="capture-info">
+                            <div class="info-item">
+                                <i class="fas fa-camera-retro"></i>
+                                <span>Captured: <strong id="captureCount">0</strong> / 5</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" id="progressFill"></div>
+                            </div>
+                        </div>
+
+                        <div class="instructions">
+                            <i class="fas fa-info-circle"></i>
+                            <p id="instructionText">Position your face in the frame and click capture</p>
+                        </div>
+
+                        <div class="button-group">
+                            <button class="btn btn-success" id="captureBtn" onclick="captureImage()">
+                                <i class="fas fa-camera"></i> Capture
+                            </button>
+                            <button class="btn btn-danger" onclick="cancelEnrollment()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Captured Images Preview -->
+                    <div class="preview-section hidden" id="previewSection">
+                        <h3>
+                            <i class="fas fa-images"></i> Captured Images
+                        </h3>
+                        <div class="preview-grid" id="previewGrid"></div>
+                        
+                        <div class="button-group">
+                            <button class="btn btn-primary" onclick="submitEnrollment()">
+                                <i class="fas fa-check"></i> Complete Enrollment
+                            </button>
+                            <button class="btn btn-secondary" onclick="retakeImages()">
+                                <i class="fas fa-redo"></i> Retake All
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Status Messages -->
+                    <div class="status-message hidden" id="statusMessage">
+                        <i class="fas fa-spinner fa-spin"></i>
+                        <p id="statusText">Processing...</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enrolled Users -->
+            <div class="card">
+                <div class="card-header">
+                    <i class="fas fa-users"></i>
+                    <h3>Enrolled Users</h3>
+                </div>
+                <div class="card-body">
+                    <div class="user-list" id="userList">
+                        <p class="text-muted">Loading users...</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 FaceLock System. Secure Face Authentication.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+    <script>
+        // Load enrolled users on page load
+        window.addEventListener('DOMContentLoaded', loadEnrolledUsers);
+    </script>
+</body>
+</html>
+

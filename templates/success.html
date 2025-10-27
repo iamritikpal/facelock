@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceLock - Unlocked Successfully</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>FaceLock</h1>
+            </div>
+            <nav>
+                <a href="/">Enroll</a>
+                <a href="/unlock">Unlock</a>
+            </nav>
+        </header>
+
+        <main class="success-page">
+            <div class="success-card">
+                <div class="success-animation">
+                    <div class="checkmark-circle">
+                        <div class="checkmark"></div>
+                    </div>
+                </div>
+
+                <h1 class="success-title">Unlocked Successfully! ✅</h1>
+                
+                <div class="user-info">
+                    <div class="avatar">
+                        <i class="fas fa-user-check fa-3x"></i>
+                    </div>
+                    <h2 id="welcomeMessage">Welcome back!</h2>
+                    <p class="text-muted" id="userDetails">User verified successfully</p>
+                </div>
+
+                <div class="success-details">
+                    <div class="detail-card">
+                        <i class="fas fa-clock"></i>
+                        <p>Access Time</p>
+                        <strong id="accessTime">-</strong>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-chart-line"></i>
+                        <p>Match Score</p>
+                        <strong id="matchScore">-</strong>
+                    </div>
+                    <div class="detail-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <p>Security Level</p>
+                        <strong>High</strong>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <a href="/unlock" class="btn btn-primary">
+                        <i class="fas fa-lock"></i> Lock Again
+                    </a>
+                    <a href="/" class="btn btn-secondary">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                </div>
+
+                <div class="security-notice">
+                    <i class="fas fa-info-circle"></i>
+                    <p>Your face data is securely encrypted and stored locally. 
+                       This system uses state-of-the-art face recognition technology.</p>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 FaceLock System. Secure Face Authentication.</p>
+        </footer>
+    </div>
+
+    <script>
+        // Get URL parameters
+        const urlParams = new URLSearchParams(window.location.search);
+        const userId = urlParams.get('user_id') || 'User';
+        const score = urlParams.get('score') || 'N/A';
+        
+        // Update page content
+        document.getElementById('welcomeMessage').textContent = `Welcome back, ${userId}!`;
+        document.getElementById('userDetails').textContent = `User ID: ${userId}`;
+        document.getElementById('matchScore').textContent = score;
+        
+        // Update access time
+        const now = new Date();
+        const timeString = now.toLocaleTimeString('en-US', { 
+            hour: '2-digit', 
+            minute: '2-digit', 
+            second: '2-digit' 
+        });
+        document.getElementById('accessTime').textContent = timeString;
+
+        // Add animation class
+        setTimeout(() => {
+            document.querySelector('.success-card').classList.add('animate');
+        }, 100);
+    </script>
+
+    <style>
+        .success-page {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 70vh;
+            padding: 2rem;
+        }
+
+        .success-card {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: all 0.5s ease;
+        }
+
+        .success-card.animate {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .success-animation {
+            margin-bottom: 2rem;
+        }
+
+        .checkmark-circle {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: scaleIn 0.5s ease;
+        }
+
+        @keyframes scaleIn {
+            0% {
+                transform: scale(0);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.1);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .checkmark {
+            width: 60px;
+            height: 60px;
+            border: 5px solid white;
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg);
+            animation: checkmark 0.5s 0.3s ease forwards;
+            opacity: 0;
+        }
+
+        @keyframes checkmark {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .success-title {
+            font-size: 2rem;
+            color: #2d3748;
+            margin-bottom: 1.5rem;
+        }
+
+        .user-info {
+            margin: 2rem 0;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+
+        .success-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .detail-card {
+            padding: 1.5rem;
+            background: #f7fafc;
+            border-radius: 10px;
+        }
+
+        .detail-card i {
+            font-size: 2rem;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+
+        .detail-card p {
+            color: #718096;
+            font-size: 0.875rem;
+            margin: 0.5rem 0;
+        }
+
+        .detail-card strong {
+            color: #2d3748;
+            font-size: 1.25rem;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .security-notice {
+            background: #edf2f7;
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        .security-notice i {
+            color: #667eea;
+            margin-right: 0.5rem;
+        }
+
+        .security-notice p {
+            color: #4a5568;
+            font-size: 0.875rem;
+            margin: 0;
+        }
+    </style>
+</body>
+</html>
+

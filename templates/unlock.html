@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FaceLock - Face Unlock</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-shield-alt"></i>
+                <h1>FaceLock</h1>
+            </div>
+            <nav>
+                <a href="/">Enroll</a>
+                <a href="/unlock" class="active">Unlock</a>
+            </nav>
+        </header>
+
+        <main class="unlock-page">
+            <div class="card unlock-card">
+                <div class="card-header">
+                    <i class="fas fa-unlock-alt"></i>
+                    <h2>Face Unlock</h2>
+                    <p>Look at the camera to unlock</p>
+                </div>
+
+                <div class="card-body">
+                    <!-- Unlock States -->
+                    <div class="unlock-state" id="initialState">
+                        <div class="unlock-icon">
+                            <i class="fas fa-lock fa-5x"></i>
+                        </div>
+                        <h3>System Locked</h3>
+                        <p>Click the button below to start face verification</p>
+                        
+                        <button class="btn btn-primary btn-large" onclick="startUnlock()">
+                            <i class="fas fa-video"></i> Start Face Unlock
+                        </button>
+                    </div>
+
+                    <!-- Camera Section -->
+                    <div class="camera-section hidden" id="unlockCameraSection">
+                        <div class="video-container">
+                            <video id="unlockVideo" autoplay playsinline></video>
+                            <canvas id="unlockCanvas" class="hidden"></canvas>
+                            <div class="unlock-overlay">
+                                <div class="scan-line"></div>
+                                <div class="corner-marks"></div>
+                            </div>
+                        </div>
+
+                        <div class="unlock-info">
+                            <div class="status-indicator" id="statusIndicator">
+                                <i class="fas fa-circle-notch fa-spin"></i>
+                                <span id="unlockStatus">Detecting face...</span>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button class="btn btn-success btn-large" id="verifyBtn" onclick="verifyFace()">
+                                <i class="fas fa-check-circle"></i> Verify Face
+                            </button>
+                            <button class="btn btn-secondary" onclick="cancelUnlock()">
+                                <i class="fas fa-times"></i> Cancel
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Verification Result -->
+                    <div class="result-section hidden" id="resultSection">
+                        <div class="result-animation" id="resultAnimation">
+                            <!-- Success or Failure Icon -->
+                        </div>
+                        <h3 id="resultTitle">Verification Result</h3>
+                        <p id="resultMessage">Processing...</p>
+                        
+                        <div class="result-details hidden" id="resultDetails">
+                            <div class="detail-item">
+                                <span>Similarity Score:</span>
+                                <strong id="similarityScore">-</strong>
+                            </div>
+                            <div class="detail-item">
+                                <span>User ID:</span>
+                                <strong id="verifiedUserId">-</strong>
+                            </div>
+                        </div>
+
+                        <div class="button-group">
+                            <button class="btn btn-primary" onclick="tryAgain()">
+                                <i class="fas fa-redo"></i> Try Again
+                            </button>
+                            <button class="btn btn-secondary" onclick="goToHome()">
+                                <i class="fas fa-home"></i> Go to Home
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Security Info -->
+            <div class="info-card">
+                <h4><i class="fas fa-shield-alt"></i> Security Features</h4>
+                <ul class="feature-list">
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Real-time face detection using MTCNN</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Deep learning face recognition with FaceNet</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>High-accuracy facial matching</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-check-circle"></i>
+                        <span>Secure embedding storage</span>
+                    </li>
+                </ul>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2025 FaceLock System. Secure Face Authentication.</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
+
